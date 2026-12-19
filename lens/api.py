@@ -11,7 +11,7 @@ from . import core, storage, ai
 from .monitor import monitor
 
 ROOT = Path(__file__).resolve().parents[1]
-app = FastAPI(title="Pipeline Lens", version="1.1.1", lifespan=storage.lifespan)
+app = FastAPI(title="Pipeline Lens", version="1.1.2", lifespan=storage.lifespan)
 app.add_middleware(
     TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
 )

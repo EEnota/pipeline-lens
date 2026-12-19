@@ -849,7 +849,7 @@ function App() {
               <button className="reset" onClick={() => show("metrics")}>
                 Статистика сервера
               </button>{" "}
-              · Pipeline Lens 1.1.1 · {health.db} · Исходные файлы не сохраняются.
+              · Pipeline Lens 1.1.2 · {health.db} · Исходные файлы не сохраняются.
               История содержит примеры значений.
             </footer>
           </>

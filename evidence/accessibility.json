@@ -5,7 +5,12 @@
     "manual": [
       "color-contrast"
     ],
-    "violations": []
+    "violations": [],
+    "contrast": {
+      ".map h2": 13.73,
+      ".map .between small": 4.99,
+      ".edge span": 6.56
+    }
   },
   "Новая проверка": {
     "version": "4.14.1",
@@ -43,6 +48,11 @@
     "manual": [
       "color-contrast"
     ],
-    "violations": []
+    "violations": [],
+    "contrast": {
+      ".map h2": 13.73,
+      ".map .between small": 4.99,
+      ".edge span": 6.56
+    }
   }
 }
