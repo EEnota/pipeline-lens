@@ -1,0 +1,16 @@
+{
+  "browser": "159.0.8154.112",
+  "checks": [
+    "demo",
+    "stage, search and SQL",
+    "model endpoint",
+    "persist after reload",
+    "format",
+    "CSV and print",
+    "upload, profile and compare",
+    "invalid input preserves report",
+    "history",
+    "four widths"
+  ],
+  "errors": []
+}

@@ -1,0 +1,7 @@
+{
+  "restore_equal": true,
+  "refused_overwrite": true,
+  "daily_snapshot": true,
+  "non_root": true,
+  "restart_equal": true
+}

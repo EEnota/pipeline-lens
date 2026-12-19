@@ -1,0 +1,52 @@
+x-runtime: &runtime
+  image: ${LENS_IMAGE:-pipeline-lens:local}
+  pull_policy: never
+  read_only: true
+  restart: unless-stopped
+  tmpfs: ["/tmp:size=160m,mode=1777"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  depends_on:
+    db:
+      condition: service_healthy
+  environment: &env
+    DATABASE_URL: postgresql://lens:${DB_PASSWORD:-lens_local_only}@db/lens
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: lens
+      POSTGRES_USER: lens
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-lens_local_only}
+    volumes:
+      - pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U lens -d lens"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    <<: *runtime
+    build: .
+    ports: ["127.0.0.1:${LENS_PORT:-18187}:8000"]
+    environment:
+      <<: *env
+      LENS_MODEL_URL: ${LENS_CONTAINER_MODEL_URL:-}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 4s
+      timeout: 5s
+      retries: 12
+  backup:
+    <<: *runtime
+    command: ["python","-m","lens.rotation"]
+    volumes: ["copies:/home/lens/backups"]
+    healthcheck:
+      test: ["CMD","python","-m","lens.rotation","check"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+volumes:
+  pg:
+  copies:

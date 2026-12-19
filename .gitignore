@@ -1,0 +1,15 @@
+node_modules/
+*.sqlite*
+*.db*
+*.log
+.env
+.venv/
+.coverage*
+*cache*/
+.DS_Store
+*.bak
+*.dump
+
+dist/
+*.tar.gz
+*.sha256

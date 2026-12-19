@@ -1,0 +1,277 @@
+{
+  "profile": {
+    "candidates": [
+      {
+        "name": "order_id",
+        "unique": 99.95,
+        "blank": 0
+      },
+      {
+        "name": "amount",
+        "unique": 99.93,
+        "blank": 0
+      },
+      {
+        "name": "region",
+        "unique": 0.07,
+        "blank": 0
+      },
+      {
+        "name": "customer_id",
+        "unique": 30.09,
+        "blank": 10
+      }
+    ],
+    "fields": [
+      "order_id",
+      "customer_id",
+      "amount",
+      "region"
+    ],
+    "suggestion": "amount"
+  },
+  "results": [
+    {
+      "id": 0,
+      "kind": "empty",
+      "milliseconds": 394,
+      "model": false,
+      "hypothesis": "Связь со справочником могла потеряться",
+      "check": "Проверьте ключ и тип соединения со справочником.",
+      "verified": false,
+      "summary_model": false,
+      "summary": "Значения полей · поле опустело. Причина не установлена."
+    },
+    {
+      "id": 1,
+      "kind": "lost",
+      "milliseconds": 378,
+      "model": true,
+      "hypothesis": "Снимки могли охватывать разные периоды",
+      "check": "Сопоставьте время и границы выгрузок.",
+      "verified": true,
+      "summary_model": false,
+      "summary": "Наличие записей · пропала запись. Причина не установлена."
+    },
+    {
+      "id": 2,
+      "kind": "empty",
+      "milliseconds": 370,
+      "model": false,
+      "hypothesis": "Связь со справочником могла потеряться",
+      "check": "Проверьте ключ и тип соединения со справочником.",
+      "verified": false,
+      "summary_model": false,
+      "summary": "Значения полей · поле опустело. Причина не установлена."
+    },
+    {
+      "id": 3,
+      "kind": "lost",
+      "milliseconds": 375,
+      "model": true,
+      "hypothesis": "Снимки могли охватывать разные периоды",
+      "check": "Сопоставьте время и границы выгрузок.",
+      "verified": true,
+      "summary_model": false,
+      "summary": "Наличие записей · пропала запись. Причина не установлена."
+    },
+    {
+      "id": 4,
+      "kind": "empty",
+      "milliseconds": 367,
+      "model": false,
+      "hypothesis": "Связь со справочником могла потеряться",
+      "check": "Проверьте ключ и тип соединения со справочником.",
+      "verified": false,
+      "summary_model": false,
+      "summary": "Значения полей · поле опустело. Причина не установлена."
+    },
+    {
+      "id": 5,
+      "kind": "lost",
+      "milliseconds": 392,
+      "model": true,
+      "hypothesis": "Снимки могли охватывать разные периоды",
+      "check": "Сопоставьте время и границы выгрузок.",
+      "verified": true,
+      "summary_model": false,
+      "summary": "Наличие записей · пропала запись. Причина не установлена."
+    },
+    {
+      "id": 6,
+      "kind": "empty",
+      "milliseconds": 376,
+      "model": false,
+      "hypothesis": "Связь со справочником могла потеряться",
+      "check": "Проверьте ключ и тип соединения со справочником.",
+      "verified": false,
+      "summary_model": false,
+      "summary": "Значения полей · поле опустело. Причина не установлена."
+    },
+    {
+      "id": 7,
+      "kind": "empty",
+      "milliseconds": 407,
+      "model": false,
+      "hypothesis": "Связь со справочником могла потеряться",
+      "check": "Проверьте ключ и тип соединения со справочником.",
+      "verified": false,
+      "summary_model": false,
+      "summary": "Значения полей · поле опустело. Причина не установлена."
+    },
+    {
+      "id": 8,
+      "kind": "lost",
+      "milliseconds": 392,
+      "model": true,
+      "hypothesis": "Снимки могли охватывать разные периоды",
+      "check": "Сопоставьте время и границы выгрузок.",
+      "verified": true,
+      "summary_model": false,
+      "summary": "Наличие записей · пропала запись. Причина не установлена."
+    },
+    {
+      "id": 9,
+      "kind": "change",
+      "milliseconds": 386,
+      "model": false,
+      "hypothesis": "Возможен пересчёт или замена",
+      "check": "Сравните выражение преобразования и исходное поле.",
+      "verified": false,
+      "summary_model": false,
+      "summary": "Значения полей · изменилось значение. Причина не установлена."
+    },
+    {
+      "id": 10,
+      "kind": "dup",
+      "milliseconds": 411,
+      "model": true,
+      "hypothesis": "Снимки могли охватывать разные периоды",
+      "check": "Сопоставьте время и границы выгрузок.",
+      "verified": true,
+      "summary_model": false,
+      "summary": "Кратность ключей · дубликат ключа. Причина не установлена."
+    },
+    {
+      "id": 11,
+      "kind": "lost",
+      "milliseconds": 371,
+      "model": true,
+      "hypothesis": "Снимки могли охватывать разные периоды",
+      "check": "Сопоставьте время и границы выгрузок.",
+      "verified": true,
+      "summary_model": false,
+      "summary": "Наличие записей · пропала запись. Причина не установлена."
+    },
+    {
+      "id": 12,
+      "kind": "dup",
+      "milliseconds": 372,
+      "model": true,
+      "hypothesis": "Снимки могли охватывать разные периоды",
+      "check": "Сопоставьте время и границы выгрузок.",
+      "verified": true,
+      "summary_model": false,
+      "summary": "Кратность ключей · дубликат ключа. Причина не установлена."
+    },
+    {
+      "id": 13,
+      "kind": "change",
+      "milliseconds": 380,
+      "model": true,
+      "hypothesis": "Снимки могли охватывать разные периоды",
+      "check": "Сопоставьте время и границы выгрузок.",
+      "verified": true,
+      "summary_model": false,
+      "summary": "Значения полей · изменилось значение. Причина не установлена."
+    },
+    {
+      "id": 14,
+      "kind": "dup",
+      "milliseconds": 360,
+      "model": true,
+      "hypothesis": "Снимки могли охватывать разные периоды",
+      "check": "Сопоставьте время и границы выгрузок.",
+      "verified": true,
+      "summary_model": false,
+      "summary": "Кратность ключей · дубликат ключа. Причина не установлена."
+    },
+    {
+      "id": 15,
+      "kind": "type",
+      "milliseconds": 364,
+      "model": true,
+      "hypothesis": "Снимки могли охватывать разные периоды",
+      "check": "Сопоставьте время и границы выгрузок.",
+      "verified": true,
+      "summary_model": false,
+      "summary": "Значения полей · смена типа записи. Причина не установлена."
+    },
+    {
+      "id": 16,
+      "kind": "dup",
+      "milliseconds": 358,
+      "model": true,
+      "hypothesis": "Снимки могли охватывать разные периоды",
+      "check": "Сопоставьте время и границы выгрузок.",
+      "verified": true,
+      "summary_model": false,
+      "summary": "Кратность ключей · дубликат ключа. Причина не установлена."
+    },
+    {
+      "id": 17,
+      "kind": "lost",
+      "milliseconds": 362,
+      "model": true,
+      "hypothesis": "Снимки могли охватывать разные периоды",
+      "check": "Сопоставьте время и границы выгрузок.",
+      "verified": true,
+      "summary_model": false,
+      "summary": "Наличие записей · пропала запись. Причина не установлена."
+    },
+    {
+      "id": 18,
+      "kind": "format",
+      "milliseconds": 362,
+      "model": true,
+      "hypothesis": "Снимки могли охватывать разные периоды",
+      "check": "Сопоставьте время и границы выгрузок.",
+      "verified": true,
+      "summary_model": false,
+      "summary": "Значения полей · формат числа. Причина не установлена."
+    },
+    {
+      "id": 19,
+      "kind": "format",
+      "milliseconds": 359,
+      "model": true,
+      "hypothesis": "Снимки могли охватывать разные периоды",
+      "check": "Сопоставьте время и границы выгрузок.",
+      "verified": true,
+      "summary_model": false,
+      "summary": "Значения полей · формат числа. Причина не установлена."
+    },
+    {
+      "id": 20,
+      "kind": "format",
+      "milliseconds": 361,
+      "model": true,
+      "hypothesis": "Снимки могли охватывать разные периоды",
+      "check": "Сопоставьте время и границы выгрузок.",
+      "verified": true,
+      "summary_model": false,
+      "summary": "Значения полей · формат числа. Причина не установлена."
+    },
+    {
+      "id": 21,
+      "kind": "change",
+      "milliseconds": 359,
+      "model": true,
+      "hypothesis": "Снимки могли охватывать разные периоды",
+      "check": "Сопоставьте время и границы выгрузок.",
+      "verified": true,
+      "summary_model": false,
+      "summary": "Значения полей · изменилось значение. Причина не установлена."
+    }
+  ]
+}

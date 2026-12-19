@@ -1,0 +1,548 @@
+{
+  "prompts": {
+    "A": "Classify the change in two snapshots. Reply with exactly one label: missing, duplicate, schema, empty, clean.",
+    "B": "Classify the change in two snapshots. Reply with exactly one label: missing, duplicate, schema, empty, clean. Rules: if a row count falls to zero return missing. If one row becomes many return duplicate. A vanished column means schema. An existing cell becoming blank means empty. Identical data means clean. Do not infer the cause."
+  },
+  "results": [
+    {
+      "seed": 17,
+      "input": "row_count: 1 -> 0",
+      "expected": "missing",
+      "variant": "A",
+      "output": "empty",
+      "ms": 280,
+      "correct": false
+    },
+    {
+      "seed": 17,
+      "input": "row_count: 1 -> 0",
+      "expected": "missing",
+      "variant": "B",
+      "output": "missing",
+      "ms": 290,
+      "correct": true
+    },
+    {
+      "seed": 17,
+      "input": "row_count: 1 -> 3",
+      "expected": "duplicate",
+      "variant": "A",
+      "output": "duplicate",
+      "ms": 656,
+      "correct": true
+    },
+    {
+      "seed": 17,
+      "input": "row_count: 1 -> 3",
+      "expected": "duplicate",
+      "variant": "B",
+      "output": "empty",
+      "ms": 497,
+      "correct": false
+    },
+    {
+      "seed": 17,
+      "input": "column_present: yes -> no",
+      "expected": "schema",
+      "variant": "A",
+      "output": "missing",
+      "ms": 306,
+      "correct": false
+    },
+    {
+      "seed": 17,
+      "input": "column_present: yes -> no",
+      "expected": "schema",
+      "variant": "B",
+      "output": "empty",
+      "ms": 429,
+      "correct": false
+    },
+    {
+      "seed": 17,
+      "input": "cell_is_empty: false -> true",
+      "expected": "empty",
+      "variant": "A",
+      "output": "empty",
+      "ms": 2507,
+      "correct": true
+    },
+    {
+      "seed": 17,
+      "input": "cell_is_empty: false -> true",
+      "expected": "empty",
+      "variant": "B",
+      "output": "empty",
+      "ms": 801,
+      "correct": true
+    },
+    {
+      "seed": 17,
+      "input": "row_count: 1 -> 1, same fields and values",
+      "expected": "clean",
+      "variant": "A",
+      "output": "clean",
+      "ms": 398,
+      "correct": true
+    },
+    {
+      "seed": 17,
+      "input": "row_count: 1 -> 1, same fields and values",
+      "expected": "clean",
+      "variant": "B",
+      "output": "clean",
+      "ms": 312,
+      "correct": true
+    },
+    {
+      "seed": 17,
+      "input": "row_count: 4 -> 0",
+      "expected": "missing",
+      "variant": "A",
+      "output": "empty",
+      "ms": 205,
+      "correct": false
+    },
+    {
+      "seed": 17,
+      "input": "row_count: 4 -> 0",
+      "expected": "missing",
+      "variant": "B",
+      "output": "empty",
+      "ms": 319,
+      "correct": false
+    },
+    {
+      "seed": 17,
+      "input": "row_count: 1 -> 2",
+      "expected": "duplicate",
+      "variant": "A",
+      "output": "duplicate",
+      "ms": 210,
+      "correct": true
+    },
+    {
+      "seed": 17,
+      "input": "row_count: 1 -> 2",
+      "expected": "duplicate",
+      "variant": "B",
+      "output": "duplicate",
+      "ms": 304,
+      "correct": true
+    },
+    {
+      "seed": 17,
+      "input": "column_present: true -> false",
+      "expected": "schema",
+      "variant": "A",
+      "output": "missing",
+      "ms": 209,
+      "correct": false
+    },
+    {
+      "seed": 17,
+      "input": "column_present: true -> false",
+      "expected": "schema",
+      "variant": "B",
+      "output": "empty",
+      "ms": 304,
+      "correct": false
+    },
+    {
+      "seed": 17,
+      "input": "cell_is_empty: no -> yes",
+      "expected": "empty",
+      "variant": "A",
+      "output": "empty",
+      "ms": 221,
+      "correct": true
+    },
+    {
+      "seed": 17,
+      "input": "cell_is_empty: no -> yes",
+      "expected": "empty",
+      "variant": "B",
+      "output": "empty",
+      "ms": 311,
+      "correct": true
+    },
+    {
+      "seed": 17,
+      "input": "row_count: 5 -> 5, identical rows",
+      "expected": "clean",
+      "variant": "A",
+      "output": "clean",
+      "ms": 202,
+      "correct": true
+    },
+    {
+      "seed": 17,
+      "input": "row_count: 5 -> 5, identical rows",
+      "expected": "clean",
+      "variant": "B",
+      "output": "clean",
+      "ms": 337,
+      "correct": true
+    },
+    {
+      "seed": 41,
+      "input": "row_count: 1 -> 0",
+      "expected": "missing",
+      "variant": "A",
+      "output": "empty",
+      "ms": 201,
+      "correct": false
+    },
+    {
+      "seed": 41,
+      "input": "row_count: 1 -> 0",
+      "expected": "missing",
+      "variant": "B",
+      "output": "empty",
+      "ms": 312,
+      "correct": false
+    },
+    {
+      "seed": 41,
+      "input": "row_count: 1 -> 3",
+      "expected": "duplicate",
+      "variant": "A",
+      "output": "duplicate",
+      "ms": 201,
+      "correct": true
+    },
+    {
+      "seed": 41,
+      "input": "row_count: 1 -> 3",
+      "expected": "duplicate",
+      "variant": "B",
+      "output": "empty",
+      "ms": 355,
+      "correct": false
+    },
+    {
+      "seed": 41,
+      "input": "column_present: yes -> no",
+      "expected": "schema",
+      "variant": "A",
+      "output": "missing",
+      "ms": 223,
+      "correct": false
+    },
+    {
+      "seed": 41,
+      "input": "column_present: yes -> no",
+      "expected": "schema",
+      "variant": "B",
+      "output": "empty",
+      "ms": 353,
+      "correct": false
+    },
+    {
+      "seed": 41,
+      "input": "cell_is_empty: false -> true",
+      "expected": "empty",
+      "variant": "A",
+      "output": "empty",
+      "ms": 180,
+      "correct": true
+    },
+    {
+      "seed": 41,
+      "input": "cell_is_empty: false -> true",
+      "expected": "empty",
+      "variant": "B",
+      "output": "empty",
+      "ms": 306,
+      "correct": true
+    },
+    {
+      "seed": 41,
+      "input": "row_count: 1 -> 1, same fields and values",
+      "expected": "clean",
+      "variant": "A",
+      "output": "empty",
+      "ms": 176,
+      "correct": false
+    },
+    {
+      "seed": 41,
+      "input": "row_count: 1 -> 1, same fields and values",
+      "expected": "clean",
+      "variant": "B",
+      "output": "clean",
+      "ms": 272,
+      "correct": true
+    },
+    {
+      "seed": 41,
+      "input": "row_count: 4 -> 0",
+      "expected": "missing",
+      "variant": "A",
+      "output": "empty",
+      "ms": 185,
+      "correct": false
+    },
+    {
+      "seed": 41,
+      "input": "row_count: 4 -> 0",
+      "expected": "missing",
+      "variant": "B",
+      "output": "empty",
+      "ms": 220,
+      "correct": false
+    },
+    {
+      "seed": 41,
+      "input": "row_count: 1 -> 2",
+      "expected": "duplicate",
+      "variant": "A",
+      "output": "duplicate",
+      "ms": 145,
+      "correct": true
+    },
+    {
+      "seed": 41,
+      "input": "row_count: 1 -> 2",
+      "expected": "duplicate",
+      "variant": "B",
+      "output": "empty",
+      "ms": 234,
+      "correct": false
+    },
+    {
+      "seed": 41,
+      "input": "column_present: true -> false",
+      "expected": "schema",
+      "variant": "A",
+      "output": "missing",
+      "ms": 147,
+      "correct": false
+    },
+    {
+      "seed": 41,
+      "input": "column_present: true -> false",
+      "expected": "schema",
+      "variant": "B",
+      "output": "empty",
+      "ms": 240,
+      "correct": false
+    },
+    {
+      "seed": 41,
+      "input": "cell_is_empty: no -> yes",
+      "expected": "empty",
+      "variant": "A",
+      "output": "empty",
+      "ms": 144,
+      "correct": true
+    },
+    {
+      "seed": 41,
+      "input": "cell_is_empty: no -> yes",
+      "expected": "empty",
+      "variant": "B",
+      "output": "empty",
+      "ms": 214,
+      "correct": true
+    },
+    {
+      "seed": 41,
+      "input": "row_count: 5 -> 5, identical rows",
+      "expected": "clean",
+      "variant": "A",
+      "output": "empty",
+      "ms": 145,
+      "correct": false
+    },
+    {
+      "seed": 41,
+      "input": "row_count: 5 -> 5, identical rows",
+      "expected": "clean",
+      "variant": "B",
+      "output": "clean",
+      "ms": 227,
+      "correct": true
+    },
+    {
+      "seed": 83,
+      "input": "row_count: 1 -> 0",
+      "expected": "missing",
+      "variant": "A",
+      "output": "empty",
+      "ms": 141,
+      "correct": false
+    },
+    {
+      "seed": 83,
+      "input": "row_count: 1 -> 0",
+      "expected": "missing",
+      "variant": "B",
+      "output": "empty",
+      "ms": 220,
+      "correct": false
+    },
+    {
+      "seed": 83,
+      "input": "row_count: 1 -> 3",
+      "expected": "duplicate",
+      "variant": "A",
+      "output": "duplicate",
+      "ms": 145,
+      "correct": true
+    },
+    {
+      "seed": 83,
+      "input": "row_count: 1 -> 3",
+      "expected": "duplicate",
+      "variant": "B",
+      "output": "empty",
+      "ms": 219,
+      "correct": false
+    },
+    {
+      "seed": 83,
+      "input": "column_present: yes -> no",
+      "expected": "schema",
+      "variant": "A",
+      "output": "missing",
+      "ms": 144,
+      "correct": false
+    },
+    {
+      "seed": 83,
+      "input": "column_present: yes -> no",
+      "expected": "schema",
+      "variant": "B",
+      "output": "empty",
+      "ms": 222,
+      "correct": false
+    },
+    {
+      "seed": 83,
+      "input": "cell_is_empty: false -> true",
+      "expected": "empty",
+      "variant": "A",
+      "output": "empty",
+      "ms": 142,
+      "correct": true
+    },
+    {
+      "seed": 83,
+      "input": "cell_is_empty: false -> true",
+      "expected": "empty",
+      "variant": "B",
+      "output": "empty",
+      "ms": 236,
+      "correct": true
+    },
+    {
+      "seed": 83,
+      "input": "row_count: 1 -> 1, same fields and values",
+      "expected": "clean",
+      "variant": "A",
+      "output": "clean",
+      "ms": 155,
+      "correct": true
+    },
+    {
+      "seed": 83,
+      "input": "row_count: 1 -> 1, same fields and values",
+      "expected": "clean",
+      "variant": "B",
+      "output": "clean",
+      "ms": 252,
+      "correct": true
+    },
+    {
+      "seed": 83,
+      "input": "row_count: 4 -> 0",
+      "expected": "missing",
+      "variant": "A",
+      "output": "empty",
+      "ms": 148,
+      "correct": false
+    },
+    {
+      "seed": 83,
+      "input": "row_count: 4 -> 0",
+      "expected": "missing",
+      "variant": "B",
+      "output": "empty",
+      "ms": 255,
+      "correct": false
+    },
+    {
+      "seed": 83,
+      "input": "row_count: 1 -> 2",
+      "expected": "duplicate",
+      "variant": "A",
+      "output": "duplicate",
+      "ms": 142,
+      "correct": true
+    },
+    {
+      "seed": 83,
+      "input": "row_count: 1 -> 2",
+      "expected": "duplicate",
+      "variant": "B",
+      "output": "duplicate",
+      "ms": 273,
+      "correct": true
+    },
+    {
+      "seed": 83,
+      "input": "column_present: true -> false",
+      "expected": "schema",
+      "variant": "A",
+      "output": "missing",
+      "ms": 144,
+      "correct": false
+    },
+    {
+      "seed": 83,
+      "input": "column_present: true -> false",
+      "expected": "schema",
+      "variant": "B",
+      "output": "empty",
+      "ms": 235,
+      "correct": false
+    },
+    {
+      "seed": 83,
+      "input": "cell_is_empty: no -> yes",
+      "expected": "empty",
+      "variant": "A",
+      "output": "empty",
+      "ms": 141,
+      "correct": true
+    },
+    {
+      "seed": 83,
+      "input": "cell_is_empty: no -> yes",
+      "expected": "empty",
+      "variant": "B",
+      "output": "empty",
+      "ms": 230,
+      "correct": true
+    },
+    {
+      "seed": 83,
+      "input": "row_count: 5 -> 5, identical rows",
+      "expected": "clean",
+      "variant": "A",
+      "output": "empty",
+      "ms": 146,
+      "correct": false
+    },
+    {
+      "seed": 83,
+      "input": "row_count: 5 -> 5, identical rows",
+      "expected": "clean",
+      "variant": "B",
+      "output": "clean",
+      "ms": 230,
+      "correct": true
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "desktop": {
+    "version": "4.14.1",
+    "passed": 20,
+    "manual": [
+      "color-contrast"
+    ],
+    "violations": []
+  },
+  "Новая проверка": {
+    "version": "4.14.1",
+    "passed": 13,
+    "manual": [],
+    "violations": []
+  },
+  "История": {
+    "version": "4.14.1",
+    "passed": 11,
+    "manual": [],
+    "violations": []
+  },
+  "Справка": {
+    "version": "4.14.1",
+    "passed": 12,
+    "manual": [],
+    "violations": []
+  },
+  "Экспорт": {
+    "version": "4.14.1",
+    "passed": 11,
+    "manual": [],
+    "violations": []
+  },
+  "metrics": {
+    "version": "4.14.1",
+    "passed": 13,
+    "manual": [],
+    "violations": []
+  },
+  "mobile": {
+    "version": "4.14.1",
+    "passed": 20,
+    "manual": [
+      "color-contrast"
+    ],
+    "violations": []
+  }
+}
